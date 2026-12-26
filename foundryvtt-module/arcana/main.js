@@ -834,9 +834,9 @@ function isRecord(value) {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
 }
 function hasFlagApi(value) {
-  return Boolean(
-    value && typeof value.getFlag === "function" && typeof value.setFlag === "function"
-  );
+  if (!value) return false;
+  const owner = value;
+  return typeof owner.getFlag === "function" && typeof owner.setFlag === "function";
 }
 
 // src/services/npc-ability-usage.ts
@@ -845,7 +845,7 @@ var GROUPS = [
   { source: "actions", label: "Acciones" },
   { source: "reactions", label: "Reacciones" },
   { source: "interactions", label: "Interacciones" },
-  { source: "traits", label: "Rasgos defensivos" }
+  { source: "traits", label: "Rasgos" }
 ];
 function resolveNpcAbilityUsageOwner(actor) {
   const tokenDocument = actor.token;
@@ -930,9 +930,8 @@ async function sendRechargeRollMessage(actor, definition, roll, success) {
   });
 }
 function hasFlagApi2(value) {
-  return Boolean(
-    value && typeof value.getFlag === "function" && typeof value.setFlag === "function"
-  );
+  const owner = value;
+  return typeof owner?.getFlag === "function" && typeof owner.setFlag === "function";
 }
 function isUsageRecord(value) {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));

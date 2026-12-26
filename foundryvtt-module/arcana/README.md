@@ -109,6 +109,29 @@ El módulo ahora compila a `dist/main.js`, referenciado en `module.json`:
 
 **Importante**: El directorio `dist/` NO está en `.gitignore` porque contiene el código compilado necesario para FoundryVTT.
 
+## Usos de rasgos en fichas de PNJ
+
+Agrega `uses` al rasgo en el YAML de la criatura, igual que en una acción o
+interacción. Por ejemplo:
+
+```yaml
+traits:
+  - name: Coraza rúnica
+    detail: Absorbe el daño de un golpe.
+    uses:
+      type: RELOAD
+      qty: 5
+```
+
+El [statblock](../../src/lib/components/statblock/Statblock.svelte) muestra
+**Recarga 5+**. Cuando se sincroniza la ficha, Foundry muestra el rasgo en
+**Rasgos** con un uso máximo. El botón **Recarga** tira 1d8 y restaura ese uso
+si el resultado alcanza 5. Con `type: USES`, `qty` indica la cantidad máxima
+de usos. Si omites `uses` o lo dejas en `null`, el rasgo no aparece en los
+controles nativos. Consulta el
+[seguimiento de usos](src/services/npc-ability-usage.ts) para ver cómo se
+guardan los contadores.
+
 ## 🐛 Debug
 
 El build incluye source maps, permitiendo debug directo del código TypeScript en las DevTools del navegador.

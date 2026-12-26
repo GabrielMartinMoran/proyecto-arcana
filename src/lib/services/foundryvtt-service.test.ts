@@ -406,6 +406,50 @@ describe('useFoundryVTTService', () => {
 			]);
 		});
 
+		it('sends only valid trait uses to Foundry without changing a same-named action ID', async () => {
+			mockPage.set({ url: new URL('http://localhost/?mode=foundry&uuid=Actor.123') });
+			const creature = createTestCreature({
+				actions: [{ name: 'Coraza rúnica', detail: '', uses: { type: 'USES', qty: 2 } }],
+				traits: [
+					{ name: 'Sigilo', detail: 'Actúa desde las sombras.' },
+					{ name: 'Coraza rúnica', detail: '', uses: { type: 'RELOAD', qty: 5 } },
+					{ name: 'Alerta', detail: '', uses: { type: 'USES', qty: 3 } },
+					{ name: 'Resistencia', detail: '', uses: null },
+					{ name: 'Sin reserva', detail: '', uses: { type: 'USES', qty: 0 } },
+				],
+			});
+
+			await useFoundryVTTService().syncCreatureState(creature);
+
+			expect(postMessageSpy.mock.calls[0][0].payload.npcAbilityDefinitions).toEqual([
+				{
+					id: 'goblin-1:actions:coraza-runica:1',
+					name: 'Coraza rúnica',
+					source: 'actions',
+					type: 'USES',
+					max: 2,
+					order: 0,
+				},
+				{
+					id: 'goblin-1:traits:coraza-runica:1',
+					name: 'Coraza rúnica',
+					source: 'traits',
+					type: 'RELOAD',
+					max: 1,
+					rechargeTarget: 5,
+					order: 1,
+				},
+				{
+					id: 'goblin-1:traits:alerta:1',
+					name: 'Alerta',
+					source: 'traits',
+					type: 'USES',
+					max: 3,
+					order: 2,
+				},
+			]);
+		});
+
 		it('FEAT npc-ability-usage-metadata-sync — reload definitions use recharge target as target not max uses', async () => {
 			mockPage.set({
 				url: new URL('http://localhost/?mode=foundry&uuid=Actor.123'),

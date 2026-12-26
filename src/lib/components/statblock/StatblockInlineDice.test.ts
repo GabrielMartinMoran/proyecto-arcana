@@ -165,12 +165,35 @@ describe('Statblock inline dice formula buttons', () => {
 			},
 		});
 
+		expect(screen.getByText('Sangre ígnea:')).toBeInTheDocument();
 		await fireEvent.click(screen.getByRole('button', { name: '1d6 🎲' }));
 
 		expect(mocks.rollExpression).toHaveBeenCalledWith({
 			expression: '1d6',
 			title: 'Bestia ígnea: Sangre ígnea',
 		});
+	});
+
+	it.each([
+		['RELOAD', 5, 'Recarga 5+'],
+		['USES', 1, '1 uso'],
+		['USES', 2, '2 usos'],
+		['DAY', 1, '1 por día'],
+		['LONG_REST', 1, '1 por descanso largo'],
+		[null, null, null],
+	] as const)('shows the statblock trait use label for %s with qty %s', (type, qty, label) => {
+		const trait = {
+			name: 'Coraza rúnica',
+			detail: 'Absorbe 1d4 de daño.',
+			uses: type ? { type, qty } : null,
+		};
+		render(Statblock, {
+			props: { creature: buildCreature({ traits: [trait] }) },
+		});
+
+		const name = screen.getByText(label ? `Coraza rúnica (${label}):` : 'Coraza rúnica:');
+		expect(name.closest('li')).toHaveTextContent('Absorbe');
+		expect(within(name.closest('li')!).getByRole('button', { name: '1d4 🎲' })).toBeInTheDocument();
 	});
 
 	it('FEAT-statblock-inline-dice @reactions @rolling — rolls reaction formulas with creature-prefixed reaction name', async () => {
