@@ -1,5 +1,4 @@
-import type { Creature, CreatureAction, CreatureAttack, CreatureTrait } from '$lib/types/creature';
-import type { Uses } from '$lib/types/uses';
+import type { Creature, CreatureAttack, CreatureTrait } from '$lib/types/creature';
 import { calculateCreatureInitiative } from '$lib/utils/creature-initiative';
 
 export const serializeStatblockAsMD = (creature: Creature): string => {
@@ -41,33 +40,25 @@ export const serializeStatblockAsMD = (creature: Creature): string => {
 
 	if (creature.traits && creature.traits.length > 0) {
 		md += `## Rasgos\n`;
-		creature.traits.forEach((trait: CreatureTrait) => {
-			md += `- **${trait.name}:** ${trait.detail}\n`;
-		});
+		md += creature.traits.map(formatAbilityBullet).join('');
 		md += `\n`;
 	}
 
 	if (creature.actions && creature.actions.length > 0) {
 		md += `## Acciones\n`;
-		creature.actions.forEach((action: CreatureAction) => {
-			md += `- **${action.name}:** ${action.detail}${action.uses ? ` (Usos: ${formatUses(action.uses)})` : ''}\n`;
-		});
+		md += creature.actions.map(formatAbilityBullet).join('');
 		md += `\n`;
 	}
 
 	if (creature.reactions && creature.reactions.length > 0) {
 		md += `## Reacciones\n`;
-		creature.reactions.forEach((reaction: CreatureAction) => {
-			md += `- **${reaction.name}:** ${reaction.detail}${reaction.uses ? ` (Usos: ${formatUses(reaction.uses)})` : ''}\n`;
-		});
+		md += creature.reactions.map(formatAbilityBullet).join('');
 		md += `\n`;
 	}
 
 	if (creature.interactions && creature.interactions.length > 0) {
 		md += `## Interacciones\n`;
-		creature.interactions.forEach((interaction: CreatureAction) => {
-			md += `- **${interaction.name}:** ${interaction.detail}${interaction.uses ? ` (Usos: ${formatUses(interaction.uses)})` : ''}\n`;
-		});
+		md += creature.interactions.map(formatAbilityBullet).join('');
 		md += `\n`;
 	}
 
@@ -80,9 +71,17 @@ const formatStat = (value: number, note: string | null) =>
 const formatAttacks = (attacks: CreatureAttack[]) =>
 	attacks.map((a) => `${a.name} +${a.bonus} ${a.damage}${a.note ? ` (${a.note})` : ''}`).join('; ');
 
-const formatAbilities = (actions: CreatureAction[]) =>
-	actions
-		.map((a) => `${a.name}${a.uses ? ` [${formatUses(a.uses)}]` : ''}: ${a.detail}`)
+const formatAbilityBullet = ({ name, detail, uses }: CreatureTrait) => {
+	const label = formatUses(uses);
+	return `- **${name}:** ${detail}${label ? ` (Usos: ${label})` : ''}\n`;
+};
+
+const formatAbilities = (abilities: CreatureTrait[]) =>
+	abilities
+		.map(({ name, detail, uses }) => {
+			const label = formatUses(uses);
+			return `${name}${label ? ` [${label}]` : ''}: ${detail}`;
+		})
 		.join('; ');
 
 const escapeCell = (value: string) => value.replace(/\|/g, '\\|').replace(/\n/g, ' ');
@@ -131,9 +130,7 @@ const creatureToTableRow = (creature: Creature): string => {
 		calculateCreatureInitiative(creature).toString(),
 		creature.languages.length > 0 ? creature.languages.join(', ') : 'Ninguna',
 		creature.attacks.length > 0 ? formatAttacks(creature.attacks) : '—',
-		creature.traits.length > 0
-			? creature.traits.map((t) => `${t.name}: ${t.detail}`).join('; ')
-			: '—',
+		creature.traits.length > 0 ? formatAbilities(creature.traits) : '—',
 		creature.actions.length > 0 ? formatAbilities(creature.actions) : '—',
 		creature.reactions.length > 0 ? formatAbilities(creature.reactions) : '—',
 		creature.interactions.length > 0 ? formatAbilities(creature.interactions) : '—',
@@ -149,8 +146,9 @@ export const serializeStatblocksAsMDTable = (creatures: Creature[]): string => {
 	return `${header}\n${separator}\n${rows.join('\n')}`;
 };
 
-const formatUses = (uses: Uses | null) => {
-	switch (uses?.type) {
+const formatUses = (uses: CreatureTrait['uses']) => {
+	if (!uses || uses.qty === null || !Number.isInteger(uses.qty) || uses.qty <= 0) return '';
+	switch (uses.type) {
 		case 'RELOAD':
 			return `${uses.qty} [Recarga ${uses.qty}+]`;
 		case 'USES':

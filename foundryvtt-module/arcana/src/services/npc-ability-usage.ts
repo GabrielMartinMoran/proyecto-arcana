@@ -43,7 +43,7 @@ const GROUPS: Array<{ source: NpcAbilitySource; label: string }> = [
 	{ source: 'actions', label: 'Acciones' },
 	{ source: 'reactions', label: 'Reacciones' },
 	{ source: 'interactions', label: 'Interacciones' },
-	{ source: 'traits', label: 'Rasgos defensivos' },
+	{ source: 'traits', label: 'Rasgos' },
 ];
 
 export function resolveNpcAbilityUsageOwner(actor: ArcanaActor): NpcAbilityUsageOwner {
@@ -171,11 +171,8 @@ async function sendRechargeRollMessage(
 }
 
 function hasFlagApi(value: unknown): value is NpcAbilityUsageOwner {
-	return Boolean(
-		value &&
-			typeof (value as NpcAbilityUsageOwner).getFlag === 'function' &&
-			typeof (value as NpcAbilityUsageOwner).setFlag === 'function',
-	);
+	const owner = value as Partial<NpcAbilityUsageOwner> | null | undefined;
+	return typeof owner?.getFlag === 'function' && typeof owner.setFlag === 'function';
 }
 
 function isUsageRecord(value: unknown): value is NpcAbilityUsage {

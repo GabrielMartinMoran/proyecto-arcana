@@ -87,8 +87,8 @@ describe('FEAT foundry-v14-health-sync — init token resources', () => {
 
 	it('FEAT foundry-status-effects @registry @special — registers the 27 status effects and the special mappings', async () => {
 		const { init } = await import('./init');
-		const { ARCANA_STATUS_EFFECTS, ARCANA_SPECIAL_STATUS_EFFECTS } =
-			await import('../constants/status-effects');
+		const effectDefinitions = await import('../constants/status-effects');
+		const { ARCANA_STATUS_EFFECTS, ARCANA_SPECIAL_STATUS_EFFECTS } = effectDefinitions;
 
 		init();
 

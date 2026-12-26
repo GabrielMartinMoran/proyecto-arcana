@@ -181,13 +181,7 @@
 						<ul>
 							{#each creature.traits as trait (trait.name)}
 								<li>
-									<strong>{trait.name}: </strong>
-									<span
-										><InlineRollText
-											text={trait.detail}
-											rollTitle={inlineRollTitle(trait.name)}
-										/></span
-									>
+									<CreatureAction action={trait} rollTitle={inlineRollTitle(trait.name)} />
 								</li>
 							{/each}
 						</ul>

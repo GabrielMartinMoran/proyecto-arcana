@@ -1,8 +1,8 @@
-import type { Creature, CreatureAction } from '$lib/types/creature';
+import type { Creature, CreatureTrait } from '$lib/types/creature';
 import type { Uses } from '$lib/types/uses';
 
 export type NpcAbilityUseType = NonNullable<Uses['type']>;
-export type NpcAbilitySource = 'actions' | 'reactions' | 'interactions';
+export type NpcAbilitySource = 'actions' | 'reactions' | 'interactions' | 'traits';
 
 export interface NpcAbilityDefinition {
 	id: string;
@@ -14,7 +14,7 @@ export interface NpcAbilityDefinition {
 	order: number;
 }
 
-const ABILITY_SOURCES: NpcAbilitySource[] = ['actions', 'reactions', 'interactions'];
+const ABILITY_SOURCES: NpcAbilitySource[] = ['actions', 'reactions', 'interactions', 'traits'];
 
 export function buildNpcAbilityDefinitions(creature: Creature): NpcAbilityDefinition[] {
 	const occurrenceByKey = new Map<string, number>();
@@ -31,7 +31,7 @@ export function buildNpcAbilityDefinitions(creature: Creature): NpcAbilityDefini
 function buildDefinition(
 	creatureSlug: string,
 	source: NpcAbilitySource,
-	ability: CreatureAction,
+	ability: CreatureTrait,
 	order: number,
 	occurrenceByKey: Map<string, number>,
 ): NpcAbilityDefinition | null {

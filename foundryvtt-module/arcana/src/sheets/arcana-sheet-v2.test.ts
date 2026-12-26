@@ -917,6 +917,72 @@ describe('ArcanaSheetV2', () => {
 			);
 		});
 
+		it('shows and recharges a spent trait in native Rasgos controls without reloading the iframe', async () => {
+			const traitId = 'npc:traits:coraza-runica:1';
+			const flags: Record<string, unknown> = {
+				sheetUrl: 'https://app.arcana.com/bestiary/npc1',
+				npcAbilityDefinitions: [
+					{
+						id: traitId,
+						name: 'Coraza rúnica',
+						source: 'traits',
+						type: 'RELOAD',
+						max: 1,
+						rechargeTarget: 5,
+						order: 0,
+					},
+				],
+				npcAbilityUsage: { [traitId]: { current: 0, max: 1 } },
+			};
+			mockActor.getFlag = vi.fn((_scope: string, key: string) => flags[key]);
+			mockActor.setFlag = vi.fn(async (_scope: string, key: string, value: unknown) => {
+				flags[key] = value;
+			});
+			const host = document.createElement('div');
+			host.innerHTML = '<div class="bestiary-controls"></div><iframe></iframe>';
+			const iframe = host.querySelector('iframe');
+			(sheet as any).element = host;
+
+			const context = await (sheet as any)._prepareContext({});
+			expect(context.npcAbilityGroups[0]?.label).toBe('Rasgos');
+
+			await sheet.render({});
+			const group = host.querySelector('[data-npc-ability-group="traits"]');
+			const counter = '[data-npc-ability-control="current"]';
+			expect(group?.textContent).toContain('Coraza rúnica');
+			expect(group?.querySelector<HTMLInputElement>(counter)?.value).toBe('0');
+			const recharge = group?.querySelector<HTMLButtonElement>(
+				'[data-npc-ability-action="recharge"]',
+			);
+			expect(recharge?.textContent).toBe('Recarga');
+
+			const roll = {
+				total: 5,
+				evaluate: vi.fn().mockResolvedValue(undefined),
+				toMessage: vi.fn().mockResolvedValue(undefined),
+			};
+			const rollConstructor = vi.fn(function () {
+				return roll;
+			});
+			const previousRoll = globalThis.Roll;
+			const previousChatMessage = globalThis.ChatMessage;
+			vi.stubGlobal('Roll', rollConstructor);
+			vi.stubGlobal('ChatMessage', { getSpeaker: vi.fn() });
+
+			try {
+				recharge!.click();
+				await vi.waitFor(() =>
+					expect(host.querySelector<HTMLInputElement>(counter)?.value).toBe('1'),
+				);
+				expect(rollConstructor).toHaveBeenCalledWith('1d8');
+				expect(flags.npcAbilityUsage).toEqual({ [traitId]: { current: 1, max: 1 } });
+				expect(host.querySelector('iframe')).toBe(iframe);
+			} finally {
+				vi.stubGlobal('Roll', previousRoll);
+				vi.stubGlobal('ChatMessage', previousChatMessage);
+			}
+		});
+
 		it('FEAT npc-ability-controls-compact-layout — dynamic refresh uses the initial template compact layout contract', async () => {
 			mockActor.getFlag = vi.fn((scope: string, key: string) => {
 				if (scope !== 'arcana') return undefined;

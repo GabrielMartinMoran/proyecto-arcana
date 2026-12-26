@@ -86,9 +86,7 @@ function isRecord(value: unknown): value is Record<string, any> {
 }
 
 function hasFlagApi(value: unknown): value is BossResourceOwner {
-	return Boolean(
-		value &&
-		typeof (value as BossResourceOwner).getFlag === 'function' &&
-		typeof (value as BossResourceOwner).setFlag === 'function',
-	);
+	if (!value) return false;
+	const owner = value as BossResourceOwner;
+	return typeof owner.getFlag === 'function' && typeof owner.setFlag === 'function';
 }

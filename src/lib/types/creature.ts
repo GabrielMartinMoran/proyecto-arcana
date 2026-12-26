@@ -42,10 +42,9 @@ export interface CreatureAttack {
 export interface CreatureTrait {
 	name: string;
 	detail: string;
+	uses?: Uses | null;
 }
 
-export interface CreatureAction {
-	name: string;
-	detail: string;
+export interface CreatureAction extends CreatureTrait {
 	uses: Uses | null;
 }
