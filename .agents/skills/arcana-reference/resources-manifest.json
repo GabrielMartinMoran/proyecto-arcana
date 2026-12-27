@@ -8,8 +8,8 @@
     {
       "path": "references/bestiario/rango-1.md",
       "kind": "file",
-      "size": 22251,
-      "sha1": "1b93448ce8ff51c8f5eedb80372a584261e59695"
+      "size": 22235,
+      "sha1": "44b08f5b28daa2037bd3f899998d2e19ba71fb5a"
     },
     {
       "path": "references/bestiario/rango-2.md",
@@ -548,8 +548,8 @@
     {
       "path": "references/datasets/bestiary.yml",
       "kind": "file",
-      "size": 133872,
-      "sha1": "cf1db1e50b12a4835f357f6b86b76fe708e62acb"
+      "size": 133856,
+      "sha1": "48ee8528c872c50745b0756bd84c806db1b90da5"
     },
     {
       "path": "references/datasets/cards.yml",
@@ -612,8 +612,8 @@
     {
       "path": "references/manual-del-director/08-7-diseno-avanzado-de-criaturas.md",
       "kind": "file",
-      "size": 46825,
-      "sha1": "27d482c749b08067a9b89e3ee39a4bf6b2b0eb5b"
+      "size": 45575,
+      "sha1": "6ec10195c765d1d985fced98dd96a58afcf42005"
     },
     {
       "path": "references/manual-del-director/09-8-diseno-de-conjuros-y-habilidades.md",
@@ -634,8 +634,8 @@
     {
       "path": "references/manual-del-jugador/02-creacion-de-personajes.md",
       "kind": "file",
-      "size": 19487,
-      "sha1": "5032b6de06d26e6aa3aad07ab719b7df859b7232"
+      "size": 19822,
+      "sha1": "8b76fe18018d2d84c84725ec3f0699afc11298bc"
     },
     {
       "path": "references/manual-del-jugador/03-mecanicas-de-juego.md",

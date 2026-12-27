@@ -24,7 +24,7 @@ creatures:
         note: null
     languages:
       - Dracónico
-      - Común (jerga rudimentaria)
+      - Infracomún
     attacks:
       - name: Honda de Guijarros
         bonus: 3

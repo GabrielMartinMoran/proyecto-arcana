@@ -590,7 +590,7 @@
 **Comportamiento:** Un explorador cobarde y oportunista que prepara el terreno antes de atacar. Separa al grupo, hostiga al objetivo aislado y se repliega hacia una ruta preparada. Huirá si pierde la cobertura o queda solo.
 
 
-**Lenguas:** Dracónico, Común (jerga rudimentaria)
+**Lenguas:** Dracónico, Infracomún
 
 ## Atributos
 - **Cuerpo:** 1

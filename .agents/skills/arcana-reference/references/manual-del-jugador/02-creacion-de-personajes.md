@@ -142,6 +142,7 @@ Las lenguas determinan con quién puedes comunicarte y qué textos puedes compre
 Lenguas ampliamente usadas por pueblos civilizados y comunes en mercaderías, rutas y asentamientos.
 
 - **Común**: Lengua franca del comercio, ciudades y diplomacia. Predomina entre humanos.
+- **Infracomún**: Lengua franca de los pueblos subterráneos, como los drow, duergar y gnomos de las profundidades. Se utiliza en el comercio, la diplomacia y las rutas que conectan ciudades y asentamientos bajo tierra.
 - **Élfico**: Hablado por elfos y comunidades afines; común en bosques antiguos, arte y magia.
 - **Enano**: Lengua de clanes enanos; usada en forjas, minas y ciudades subterráneas.
 - **Gnomo**: Idioma de gnomos; presente en talleres, laboratorios y barrios artesanos.
@@ -160,7 +161,7 @@ Lenguas de planos, lo salvaje o tradiciones arcanas. Suelen requerir estudio, gu
 - **Celestial**: Lengua de seres alados y liturgias antiguas; preservada en templos y reliquias.
 - **Primordial**: Idioma de elementales y druidas; dialectos Auran (aire), Ignan (fuego), Aquan (agua) y Terran (tierra) son mutuamente inteligibles. Frecuente en ruinas elementales.
 - **Abisal**: Hablado por demonios del caos y cultos prohibidos; asociado a maldiciones.
-- **Habla Profunda**: Usado por pueblos subterráneos (drow, duergar) y aberraciones; típico de cavernas sin sol.
+- **Habla Profunda**: Lengua de ciertas aberraciones y criaturas que habitan las profundidades más remotas del mundo. Presente en ruinas insondables, inscripciones de origen desconocido y asentamientos de entidades ancestrales.
 - **Umbral**: Lengua de sombras y espectros; vinculada al Plano de la Penumbra y a la necromancia.
 - **Arcaico**: Antigua lengua erudita de reinos perdidos; frecuente en inscripciones y crónicas.
 

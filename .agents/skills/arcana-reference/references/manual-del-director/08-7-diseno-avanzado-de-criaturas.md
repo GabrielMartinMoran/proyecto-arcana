@@ -65,34 +65,34 @@ Esta lista no es cerrada. El DJ puede crear nuevos Linajes cuando una criatura o
 
 > **Ejemplo:** la Harpía habla el dialecto propio de los acantilados a los que es territorial; otras harpías de un litoral distinto podrían hablar una variante diferente, sin coste por ello.
 
-## Paso 3: Definir Atributos y Estadísticas
+## Paso 3: Definir Atributos, Habilidades y Estadísticas
 
 El Rango determina el presupuesto de PPF de la criatura. Usa la tabla del Rango
 correspondiente para distribuir esos puntos y respeta las **cotas de inversión
 por categoría**.
 
-Los atributos se definen por separado. Describen las capacidades de la criatura
-y pueden influir en pruebas, tiradas enfrentadas y otras reglas que los utilicen
-de forma explícita.
+Los atributos y las habilidades con Ventaja se definen por separado, sin gastar
+PPF. Describen las capacidades de la criatura y pueden influir en pruebas,
+tiradas enfrentadas y otras reglas que los utilicen de forma explícita.
 
-### Asignar Atributos
+### Asignar Atributos y Habilidades con Ventaja
 
 Los cinco atributos de una criatura son **Cuerpo, Reflejos, Mente, Instinto y
 Presencia**. Su distribución puede ser especializada o amplia, siempre que
-respete los dos techos de diseño de su Rango:
+respete los dos máximos de atributos de su Rango. La última columna indica
+cuántas habilidades con Ventaja suele tener una criatura de ese Rango.
 
-| Rango       | Máximo total de atributos | Máximo por atributo |
-| :---------- | :------------------------ | :------------------ |
-| **Rango 1** | **10**                    | **4**               |
-| **Rango 2** | **15**                    | **5**               |
-| **Rango 3** | **20**                    | **6**               |
-| **Rango 4** | **25**                    | **8**               |
-| **Rango 5** | **30**                    | **10**              |
-| **Rango 6** | **35**                    | **12**              |
+| Rango       | Máximo total de atributos | Máximo por atributo | Habilidades con Ventaja esperadas |
+| :---------- | :------------------------ | :------------------ | :-------------------------------- |
+| **Rango 1** | **10**                    | **4**               | 0-3                               |
+| **Rango 2** | **15**                    | **5**               | 1-3                               |
+| **Rango 3** | **20**                    | **6**               | 2-4                               |
+| **Rango 4** | **25**                    | **8**               | 2-5                               |
+| **Rango 5** | **30**                    | **10**              | 3-5                               |
+| **Rango 6** | **35**                    | **12**              | 3-6                               |
 
-Estos valores son techos de diseño. No existe una suma mínima ni un valor
-mínimo por atributo: una distribución es válida mientras no supere ninguno de
-los dos máximos.
+No existe una suma mínima ni un valor mínimo por atributo: una distribución
+es válida mientras no supere ninguno de los dos máximos de atributos.
 
 El máximo total se obtiene sumando los cinco atributos. El máximo por atributo
 se aplica a cada uno de ellos de forma individual. La distribución puede quedar
@@ -128,6 +128,20 @@ tablas de constructor. Las estadísticas de combate no se derivan
 automáticamente de los atributos: usa las tablas de constructor para fijarlas,
 y usa los atributos solo cuando una regla de la criatura los requiera.
 
+#### Habilidades con Ventaja
+
+Asigna a la criatura las habilidades en las que posee Ventaja (+1d4) según su
+naturaleza, experiencia, entrenamiento y comportamiento.
+
+A diferencia de los máximos de atributos, las cantidades de habilidades con
+Ventaja indicadas en la tabla son **orientativas y no constituyen límites
+mínimos ni máximos**. Una criatura puede poseer más o menos habilidades con
+Ventaja de las esperadas para su Rango si su concepto lo justifica.
+
+Las habilidades con Ventaja no tienen coste en PPF. Las capacidades especiales
+que permitan aprovecharlas de manera significativa en combate se valoran por
+separado como Rasgos Tácticos cuando corresponda.
+
 ### Daño Promedio por Ronda
 
 La columna **Daño Prom. (ST)** representa el **daño promedio total que la criatura puede infligir durante una ronda mediante su ofensiva estándar contra un único objetivo**.
@@ -162,95 +176,95 @@ Los valores adquiridos mediante la tabla representan el techo ofensivo estándar
 
 #### Monstruo de Rango 1 (Presupuesto: 8 PPF / Cota de inversión por categoría: 4 PPF)
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |   4   |    6    |   +2 / 7    |                   1-2                    |             0 / 0             |               2                |
-|    **1**     |   7   |    7    |   +3 / 8    |                    3                     |             1 / 1             |               -                |
-|    **2**     |  10   |    -    |      -      |                    4                     |             1 / 1             |               3                |
-|    **3**     |  13   |    8    |   +4 / 9    |                    5                     |             2 / 1             |               -                |
-|    **4**     |  16   |    -    |      -      |                    6                     |             3 / 1             |               4                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |   4   |    6    |   +2 / 7    |                   1-2                    |             0 / 0             |
+|    **1**     |   7   |    7    |   +3 / 8    |                    3                     |             1 / 1             |
+|    **2**     |  10   |    -    |      -      |                    4                     |             1 / 1             |
+|    **3**     |  13   |    8    |   +4 / 9    |                    5                     |             2 / 1             |
+|    **4**     |  16   |    -    |      -      |                    6                     |             3 / 1             |
 
 #### Monstruo de Rango 2 (Presupuesto: 12 PPF / Cota de inversión por categoría: 6 PPF)
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |  15   |    7    |   +3 / 8    |                   0-4                    |             0 / 0             |               2                |
-|    **1**     |  20   |    8    |   +4 / 9    |                   5-6                    |             1 / 1             |               3                |
-|    **2**     |  25   |    -    |   +5 / 10   |                   7-8                    |             1 / 1             |               -                |
-|    **3**     |  30   |    9    |      -      |                   9-10                   |             2 / 1             |               4                |
-|    **4**     |  35   |    -    |   +6 / 11   |                  11-12                   |             3 / 2             |               -                |
-|    **5**     |  40   |   10    |      -      |                  13-14                   |             4 / 2             |               5                |
-|    **6**     |  45   |    -    |      -      |                  15-16                   |             5 / 2             |               -                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |  15   |    7    |   +3 / 8    |                   0-4                    |             0 / 0             |
+|    **1**     |  20   |    8    |   +4 / 9    |                   5-6                    |             1 / 1             |
+|    **2**     |  25   |    -    |   +5 / 10   |                   7-8                    |             1 / 1             |
+|    **3**     |  30   |    9    |      -      |                   9-10                   |             2 / 1             |
+|    **4**     |  35   |    -    |   +6 / 11   |                  11-12                   |             3 / 2             |
+|    **5**     |  40   |   10    |      -      |                  13-14                   |             4 / 2             |
+|    **6**     |  45   |    -    |      -      |                  15-16                   |             5 / 2             |
 
 #### Monstruo de Rango 3 (Presupuesto: 17 PPF / Cota de inversión por categoría: 8 PPF)
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |  30   |    7    |   +4 / 9    |                   0-8                    |             0 / 0             |               3                |
-|    **1**     |  38   |    8    |   +5 / 10   |                   9-11                   |             1 / 1             |               -                |
-|    **2**     |  46   |    -    |   +6 / 11   |                  12-14                   |             1 / 1             |               4                |
-|    **3**     |  54   |    9    |      -      |                  15-17                   |             2 / 1             |               -                |
-|    **4**     |  62   |    -    |   +7 / 12   |                  18-20                   |             3 / 2             |               5                |
-|    **5**     |  70   |   10    |      -      |                  21-23                   |             4 / 2             |               -                |
-|    **6**     |  78   |    -    |      -      |                  24-26                   |             5 / 3             |               6                |
-|    **7**     |  86   |    -    |      -      |                  27-29                   |             6 / 3             |               -                |
-|    **8**     |  94   |    -    |      -      |                  30-32                   |             8 / 3             |               -                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |  30   |    7    |   +4 / 9    |                   0-8                    |             0 / 0             |
+|    **1**     |  38   |    8    |   +5 / 10   |                   9-11                   |             1 / 1             |
+|    **2**     |  46   |    -    |   +6 / 11   |                  12-14                   |             1 / 1             |
+|    **3**     |  54   |    9    |      -      |                  15-17                   |             2 / 1             |
+|    **4**     |  62   |    -    |   +7 / 12   |                  18-20                   |             3 / 2             |
+|    **5**     |  70   |   10    |      -      |                  21-23                   |             4 / 2             |
+|    **6**     |  78   |    -    |      -      |                  24-26                   |             5 / 3             |
+|    **7**     |  86   |    -    |      -      |                  27-29                   |             6 / 3             |
+|    **8**     |  94   |    -    |      -      |                  30-32                   |             8 / 3             |
 
 #### Monstruo de Rango 4 (Presupuesto: 23 PPF / Cota de inversión por categoría: 10 PPF)
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |  60   |    8    |   +5 / 10   |                   0-12                   |             0 / 0             |               3                |
-|    **1**     |  70   |    9    |   +6 / 11   |                  13-16                   |             1 / 1             |               4                |
-|    **2**     |  80   |    -    |   +7 / 12   |                  17-20                   |             2 / 1             |               -                |
-|    **3**     |  90   |   10    |      -      |                  21-24                   |             3 / 2             |               5                |
-|    **4**     |  100  |    -    |   +8 / 13   |                  25-28                   |             4 / 2             |               -                |
-|    **5**     |  110  |   11    |      -      |                  29-32                   |             5 / 2             |               6                |
-|    **6**     |  120  |    -    |      -      |                  33-36                   |             6 / 3             |               -                |
-|    **7**     |  130  |    -    |      -      |                  37-40                   |             7 / 3             |               7                |
-|    **8**     |  140  |    -    |      -      |                  41-44                   |             8 / 4             |               -                |
-|    **9**     |  150  |    -    |      -      |                  45-48                   |             9 / 4             |               -                |
-|    **10**    |  160  |    -    |      -      |                  49-52                   |            11 / 4             |               -                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |  60   |    8    |   +5 / 10   |                   0-12                   |             0 / 0             |
+|    **1**     |  70   |    9    |   +6 / 11   |                  13-16                   |             1 / 1             |
+|    **2**     |  80   |    -    |   +7 / 12   |                  17-20                   |             2 / 1             |
+|    **3**     |  90   |   10    |      -      |                  21-24                   |             3 / 2             |
+|    **4**     |  100  |    -    |   +8 / 13   |                  25-28                   |             4 / 2             |
+|    **5**     |  110  |   11    |      -      |                  29-32                   |             5 / 2             |
+|    **6**     |  120  |    -    |      -      |                  33-36                   |             6 / 3             |
+|    **7**     |  130  |    -    |      -      |                  37-40                   |             7 / 3             |
+|    **8**     |  140  |    -    |      -      |                  41-44                   |             8 / 4             |
+|    **9**     |  150  |    -    |      -      |                  45-48                   |             9 / 4             |
+|    **10**    |  160  |    -    |      -      |                  49-52                   |            11 / 4             |
 
 #### Monstruo de Rango 5 (Presupuesto: 30 PPF / Cota de inversión por categoría: 12 PPF)
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |  100  |    8    |   +6 / 11   |                   0-20                   |             1 / 1             |               4                |
-|    **1**     |  112  |    9    |   +7 / 12   |                  21-25                   |             2 / 1             |               -                |
-|    **2**     |  124  |   10    |   +8 / 13   |                  26-30                   |             3 / 2             |               5                |
-|    **3**     |  136  |    -    |      -      |                  31-35                   |             4 / 2             |               -                |
-|    **4**     |  148  |   11    |   +9 / 14   |                  36-40                   |             5 / 3             |               6                |
-|    **5**     |  160  |    -    |      -      |                  41-45                   |             6 / 3             |               -                |
-|    **6**     |  172  |   12    |      -      |                  46-50                   |             7 / 4             |               7                |
-|    **7**     |  184  |    -    |      -      |                  51-55                   |             8 / 4             |               -                |
-|    **8**     |  196  |    -    |      -      |                  56-60                   |             9 / 5             |               8                |
-|    **9**     |  208  |    -    |      -      |                  61-65                   |            10 / 5             |               -                |
-|    **10**    |  220  |    -    |      -      |                  66-70                   |            11 / 5             |               -                |
-|    **11**    |  232  |    -    |      -      |                  71-75                   |            12 / 5             |               -                |
-|    **12**    |  244  |    -    |      -      |                  76-80                   |            14 / 5             |               -                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |  100  |    8    |   +6 / 11   |                   0-20                   |             1 / 1             |
+|    **1**     |  112  |    9    |   +7 / 12   |                  21-25                   |             2 / 1             |
+|    **2**     |  124  |   10    |   +8 / 13   |                  26-30                   |             3 / 2             |
+|    **3**     |  136  |    -    |      -      |                  31-35                   |             4 / 2             |
+|    **4**     |  148  |   11    |   +9 / 14   |                  36-40                   |             5 / 3             |
+|    **5**     |  160  |    -    |      -      |                  41-45                   |             6 / 3             |
+|    **6**     |  172  |   12    |      -      |                  46-50                   |             7 / 4             |
+|    **7**     |  184  |    -    |      -      |                  51-55                   |             8 / 4             |
+|    **8**     |  196  |    -    |      -      |                  56-60                   |             9 / 5             |
+|    **9**     |  208  |    -    |      -      |                  61-65                   |            10 / 5             |
+|    **10**    |  220  |    -    |      -      |                  66-70                   |            11 / 5             |
+|    **11**    |  232  |    -    |      -      |                  71-75                   |            12 / 5             |
+|    **12**    |  244  |    -    |      -      |                  76-80                   |            14 / 5             |
 
 #### Monstruo de Rango 6 (Presupuesto: 38 PPF / Cota de inversión por categoría: 14 PPF)
 
 _(Para Jefes Finales Épicos)_
 
-| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope | Habilidades (con Ventaja +1d4) |
-| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: | :----------------------------: |
-| **0 (Base)** |  150  |    9    |   +7 / 12   |                   0-30                   |             3 / 2             |               4                |
-|    **1**     |  165  |   10    |   +8 / 13   |                  31-35                   |             4 / 2             |               5                |
-|    **2**     |  180  |   11    |   +9 / 14   |                  36-40                   |             5 / 3             |               -                |
-|    **3**     |  195  |   12    |  +10 / 15   |                  41-45                   |             6 / 3             |               6                |
-|    **4**     |  210  |    -    |      -      |                  46-50                   |             7 / 4             |               -                |
-|    **5**     |  225  |   13    |      -      |                  51-55                   |             8 / 4             |               7                |
-|    **6**     |  240  |    -    |  +11 / 16   |                  56-60                   |             9 / 5             |               -                |
-|    **7**     |  255  |    -    |      -      |                  61-65                   |            10 / 5             |               8                |
-|    **8**     |  270  |    -    |      -      |                  66-70                   |            11 / 6             |               -                |
-|    **9**     |  285  |   14    |      -      |                  71-75                   |            12 / 6             |               9                |
-|    **10**    |  300  |    -    |      -      |                  76-80                   |            13 / 7             |               -                |
-|    **11**    |  315  |    -    |      -      |                  81-85                   |            14 / 7             |               -                |
-|    **12**    |  330  |    -    |      -      |                  86-90                   |            15 / 7             |               -                |
-|    **13**    |  345  |    -    |      -      |                  91-95                   |            16 / 7             |               -                |
-|    **14**    |  360  |    -    |      -      |                  96-100                  |            18 / 7             |               -                |
+| Coste (PPF)  | Salud | Esquiva | Ataque / ND | Daño Prom. (ST) (Redondeado hacia abajo) | Puntos de Defensa (PD) / Tope |
+| :----------: | :---: | :-----: | :---------: | :--------------------------------------: | :---------------------------: |
+| **0 (Base)** |  150  |    9    |   +7 / 12   |                   0-30                   |             3 / 2             |
+|    **1**     |  165  |   10    |   +8 / 13   |                  31-35                   |             4 / 2             |
+|    **2**     |  180  |   11    |   +9 / 14   |                  36-40                   |             5 / 3             |
+|    **3**     |  195  |   12    |  +10 / 15   |                  41-45                   |             6 / 3             |
+|    **4**     |  210  |    -    |      -      |                  46-50                   |             7 / 4             |
+|    **5**     |  225  |   13    |      -      |                  51-55                   |             8 / 4             |
+|    **6**     |  240  |    -    |  +11 / 16   |                  56-60                   |             9 / 5             |
+|    **7**     |  255  |    -    |      -      |                  61-65                   |            10 / 5             |
+|    **8**     |  270  |    -    |      -      |                  66-70                   |            11 / 6             |
+|    **9**     |  285  |   14    |      -      |                  71-75                   |            12 / 6             |
+|    **10**    |  300  |    -    |      -      |                  76-80                   |            13 / 7             |
+|    **11**    |  315  |    -    |      -      |                  81-85                   |            14 / 7             |
+|    **12**    |  330  |    -    |      -      |                  86-90                   |            15 / 7             |
+|    **13**    |  345  |    -    |      -      |                  91-95                   |            16 / 7             |
+|    **14**    |  360  |    -    |      -      |                  96-100                  |            18 / 7             |
 
 ## Reserva Defensiva
 
